@@ -6,6 +6,7 @@ https://immich.app/ is a great open source tool for self-hosting and accessing y
 
 ````bash
 # initial setup
+git clone https://github.com/dangbert/self-host.git && cd self-host/immich
 cp example.env .env
 ````
 
@@ -45,7 +46,7 @@ Consider taking a backup first if you want to be careful.
 
 ## Backups
 
-Immich automatic makes daily DB backups for you https://docs.immich.app/administration/backup-and-restore/ (which does NOT backup your media assets).
+Immich automatically makes daily DB backups for you https://docs.immich.app/administration/backup-and-restore/ (which does NOT backup your media assets).
 * These are stored on your same machine, just see your `immich/library/backups` directory (depends on your `UPLOAD_LOCATION`)
 * You can also [manually trigger a DB backup](https://docs.immich.app/administration/backup-and-restore/#creating-a-backup).
 
@@ -55,11 +56,13 @@ For backing up your images/videos and DB to an offsite and/or local location con
 
 ### Restic Example
 
-First edit or fork ./example.backup.sh to set your encryption password, immich directory, and backup location. Carefully backup your encryption password (off your server) as well)! If your server disappears your
+First edit or fork ./example.backup.sh to set your encryption password, immich directory, and backup location. Carefully backup your encryption password (off your server) as well)! If your server disappears your goal is to be able to restore.
+
+
+NOTE: consider [manually triggering a DB dump](https://docs.immich.app/administration/backup-and-restore/#creating-a-backup) just before taking a restic snapshot below. Otherwise the database portion of your backup may be up to 24 hours old.
 
 ````bash
 # take a backup
-# consider manually triggering a DB dump just before
 bash ./example.backup.sh
 
 # view backups

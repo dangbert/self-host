@@ -1,0 +1,8 @@
+library/
+postgres/
+*.sql.gz
+*.sql
+*.env*
+
+# reference clone
+immich/
